@@ -53,10 +53,10 @@ SMPS_Z80NoAttack	= 0
 ;	| matches SMPS 68k (Sonic 1 / 2) and keys the note on. Sonic 2 stays at 0.
 ;
 SMPS_DelayFirstFrame	= 1
-;	| If 1, the tempo counter starts at the song's tempo and the tempo check
-;	| runs before the notes. When the tempo is $80 or higher, the first note
-;	| is held for one extra frame. If 0, the counter starts at 0 and the check
-;	| runs after the notes, so the first note starts immediately.
+;	| If 1, match the original Sonic 3 & Knuckles Z80 order. The tempo
+;	| check runs before the notes, and the counter starts at 0 so the
+;	| first tick does not add the tempo twice. If 0, the counter still
+;	| starts at 0 and the check runs after the notes.
 ;
 SMPS_EnableFM6		= 1
 ;	| If 1, a song may play the FM6 channel, which takes the YM2612 channel
