@@ -37,10 +37,6 @@ SMPS_LoadDACDriver:
 	endif
 
 .skip
-    if SMPS_EnableSpinDashSFX
-	; Compile-time default. A menu may overwrite this after the load.
-	move.b	#SMPS_SpindashChargeMode,(Clone_Driver_RAM+SMPS_RAM.v_spindash_charge_mode).w
-    endif
 	rts
 
 ; ---------------------------------------------------------------------------
