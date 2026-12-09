@@ -1215,12 +1215,12 @@ Sound_PlayBGM:
 ; loc_72068:
 .nospeedshoes:
 	move.b	d0,SMPS_RAM.variables.v_main_tempo(a6)
-    if SMPS_DelayFirstFrame
-	move.b	d0,SMPS_RAM.variables.v_main_tempo_timeout(a6)	; Start the counter at the tempo, as the Z80 driver does
-    else
-	moveq	#0,d1
-	move.b	d1,SMPS_RAM.variables.v_main_tempo_timeout(a6)	; Clownacy | Cleared to avoid unintended overflow on first frame of playback
-    endif
+	; SMPS_DelayFirstFrame runs TempoWait before the notes. The original
+	; S3&K Z80 already spent that wait before the song existed, then
+	; seeded the counter, so do not seed it here too. Both settings
+	; leave the counter at 0; the flag only chooses which side of the
+	; track update the wait runs on.
+	clr.b	SMPS_RAM.variables.v_main_tempo_timeout(a6)
 	move.b	#5,SMPS_RAM.variables.v_pal_audio_countdown(a6)	; Clownacy | "reset PAL update tick to 5 (update immediately)"
 	movea.l	a4,a3
 
